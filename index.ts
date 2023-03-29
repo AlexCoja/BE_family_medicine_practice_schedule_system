@@ -1,11 +1,37 @@
 import express from "express";
-import db from "./models";
+import { json, urlencoded } from "body-parser";
+
+/* Modles */
+import db from "./src/models";
+
+/* Routes */
+import sestraRoutes from "./src/routes/sestra";
+
+/* Swagger */
+import swaggerDocs from "./src/swagger/swagger";
 
 const app = express();
 const port = process.env.PORT || 3000;
 
+app.use(json());
+app.use(urlencoded({ extended: true }));
+app.use("/sestra", sestraRoutes);
+
+app.use(
+  (
+    err: Error,
+    req: express.Request,
+    res: express.Response,
+    next: express.NextFunction
+  ) => {
+    res.status(500).json({ message: err.message });
+  }
+);
+
+// Helper to reconize is db connected properly //
 db.sequelize.sync().then(() => {
   app.listen(port, () => {
     console.log("🚀 ~ file: index.ts:10 ~ app.listen ~ port", port);
+    swaggerDocs(app, port);
   });
 });

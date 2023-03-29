@@ -1,13 +1,13 @@
 "use strict";
 import { Model, UUIDV4 } from "sequelize";
 
-interface SestraAtributi {
+export interface SestraAtributi {
   id: string;
   ime: string;
   prezime: string;
   jmbg: number;
   datum_rodjenja: string;
-  broj_telefona: number;
+  broj_telefona: string;
 }
 
 module.exports = (sequelize: any, DataTypes: any) => {
@@ -17,7 +17,7 @@ module.exports = (sequelize: any, DataTypes: any) => {
     prezime!: string;
     jmbg!: number;
     datum_rodjenja!: string;
-    broj_telefona!: number;
+    broj_telefona!: string;
 
     static associate(models: any) {
       Sestra.belongsToMany(models.Zakazivanje, {
