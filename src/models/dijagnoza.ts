@@ -13,10 +13,6 @@ module.exports = (sequelize: any, DataTypes: any) => {
   {
     id!: string;
     naziv_dijagnoze!: string;
-
-    static associate(models: any) {
-      Dijagnoza.belongsTo(models.Pregled);
-    }
   }
 
   Dijagnoza.init(

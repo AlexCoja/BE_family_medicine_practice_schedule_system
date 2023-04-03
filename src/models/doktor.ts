@@ -18,12 +18,6 @@ module.exports = (sequelize: any, DataTypes: any) => {
     jmbg!: number;
     datum_rodjenja!: string;
     broj_telefona!: number;
-
-    static associate(models: any) {
-      Doktor.belongsToMany(models.Pregled, {
-        through: "PregledAtributi",
-      });
-    }
   }
 
   Doktor.init(

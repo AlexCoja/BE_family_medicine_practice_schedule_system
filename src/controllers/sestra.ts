@@ -5,7 +5,7 @@ import db from "../models";
 import { SestraAtributi } from "../models/sestra";
 
 export const getAllSestraEntry: RequestHandler = async (req, res, next) => {
-  const listaSestara: SestraAtributi[] = db.Sestra.findAll();
+  const listaSestara: SestraAtributi[] = await db.Sestra.findAll();
 
   return res
     .status(200)
