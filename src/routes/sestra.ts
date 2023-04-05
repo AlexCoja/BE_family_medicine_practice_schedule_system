@@ -1,10 +1,10 @@
 import { Router } from "express";
 
 import {
-  createSestra,
-  updateSestra,
-  getAllSestraEntry,
-  deleteSestra,
+  kreirajNovuSestru,
+  azurirajIzabranuSestru,
+  dohvatiListuSestara,
+  izbrisiSestru,
 } from "../controllers/sestra";
 
 const router = Router();
@@ -32,7 +32,7 @@ const router = Router();
  *               items:
  *                 $ref: '#/components/schemas/Sestra'
  */
-router.get("/", getAllSestraEntry);
+router.get("/", dohvatiListuSestara);
 
 /**
  * @swagger
@@ -54,7 +54,7 @@ router.get("/", getAllSestraEntry);
  *             schema:
  *               $ref: '#/components/schemas/Sestra'
  */
-router.post("/", createSestra);
+router.post("/", kreirajNovuSestru);
 
 /**
 /**
@@ -84,7 +84,7 @@ router.post("/", createSestra);
  *            schema:
  *              $ref: '#/components/schemas/Sestra'
  */
-router.put("/:id", updateSestra);
+router.put("/:id", azurirajIzabranuSestru);
 
 /**
  * @swagger
@@ -106,6 +106,6 @@ router.put("/:id", updateSestra);
  *       404:
  *         description: Trazeni entitet nije postojeci u bazi.
  */
-router.delete("/:id", deleteSestra);
+router.delete("/:id", izbrisiSestru);
 
 export default router;

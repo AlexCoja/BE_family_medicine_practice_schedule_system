@@ -1,7 +1,7 @@
 "use strict";
 import { Model, UUIDV4 } from "sequelize";
 
-interface PacijentAtributi {
+export interface PacijentAtributi {
   id: string;
   ime: string;
   prezime: string;

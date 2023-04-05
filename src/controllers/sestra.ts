@@ -4,7 +4,7 @@ import { RequestHandler } from "express";
 import db from "../models";
 import { SestraAtributi } from "../models/sestra";
 
-export const getAllSestraEntry: RequestHandler = async (req, res, next) => {
+export const dohvatiListuSestara: RequestHandler = async (req, res, next) => {
   const listaSestara: SestraAtributi[] = await db.Sestra.findAll();
 
   return res
@@ -12,14 +12,18 @@ export const getAllSestraEntry: RequestHandler = async (req, res, next) => {
     .json({ message: "Lista trenutnih sestara iz baze:", data: listaSestara });
 };
 
-export const createSestra: RequestHandler = async (req, res, next) => {
+export const kreirajNovuSestru: RequestHandler = async (req, res, next) => {
   const sestra = await db.Sestra.create({ ...req.body });
   return res
     .status(200)
     .json({ message: "Uspijesno kreiran unos nove sestre!", data: sestra });
 };
 
-export const updateSestra: RequestHandler = async (req, res, next) => {
+export const azurirajIzabranuSestru: RequestHandler = async (
+  req,
+  res,
+  next
+) => {
   const { id } = req.params;
   await db.Sestra.update({ ...req.body }, { where: { id } });
 
@@ -29,7 +33,7 @@ export const updateSestra: RequestHandler = async (req, res, next) => {
     .json({ message: "Trenutno azuriran red sestre: ", data: azuriranaSestra });
 };
 
-export const deleteSestra: RequestHandler = async (req, res, next) => {
+export const izbrisiSestru: RequestHandler = async (req, res, next) => {
   const { id } = req.params;
   const deletedSestra: SestraAtributi | null = await db.Sestra.findByPk(id);
 

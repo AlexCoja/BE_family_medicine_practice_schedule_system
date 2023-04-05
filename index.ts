@@ -6,6 +6,7 @@ import db from "./src/models";
 
 /* Routes */
 import sestraRoutes from "./src/routes/sestra";
+import pacijentRoutes from "./src/routes/pacijent";
 
 /* Swagger */
 import swaggerDocs from "./src/swagger/swagger";
@@ -16,6 +17,7 @@ const port = process.env.PORT || 3000;
 app.use(json());
 app.use(urlencoded({ extended: true }));
 app.use("/sestra", sestraRoutes);
+app.use("/pacijent", pacijentRoutes);
 
 app.use(
   (

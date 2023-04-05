@@ -28,7 +28,7 @@ export const options: swaggerJsDoc.Options = {
             },
             jmbg: {
               type: String,
-              description: "maticni broj sestre",
+              description: "Maticni broj sestre",
             },
             datum_rodjenja: {
               type: String,
@@ -37,6 +37,70 @@ export const options: swaggerJsDoc.Options = {
             broj_telefona: {
               type: String,
               description: "Kontakt telefon sestre",
+            },
+          },
+          example: {
+            ime: "Leanne",
+            prezime: "Graham",
+            jmbg: "1122334455667",
+            datum_rodjenja: "21/12/1990",
+            broj_telefona: "065/222/123",
+          },
+        },
+        Pacijent: {
+          type: Object,
+          properties: {
+            ime: {
+              type: String,
+              description: "Ime pacijenta",
+            },
+            prezime: {
+              type: String,
+              description: "Prezime pacijenta",
+            },
+            jmbg: {
+              type: String,
+              description: "Maticni broj pacijenta",
+            },
+            datum_rodjenja: {
+              type: String,
+              description: "Datum rodjenja pacijenta",
+            },
+            broj_telefona: {
+              type: String,
+              description: "Kontakt telefon pacijenta",
+            },
+          },
+          example: {
+            ime: "Leanne",
+            prezime: "Graham",
+            jmbg: "1122334455667",
+            datum_rodjenja: "21/12/1990",
+            broj_telefona: "065/222/123",
+          },
+        },
+        Doktor: {
+          type: Object,
+          properties: {
+            ime: {
+              type: String,
+              description: "Ime doktora",
+            },
+            prezime: {
+              type: String,
+              description: "Prezime doktora",
+            },
+            jmbg: {
+              type: String,
+              description: "Maticni broj doktora",
+            },
+            datum_rodjenja: {
+              type: String,
+              description: "Datum rodjenja doktora",
+            },
+            broj_telefona: {
+              type: String,
+              description: "Kontakt telefon doktora",
             },
           },
           example: {
