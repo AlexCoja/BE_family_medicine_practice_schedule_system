@@ -1,9 +1,8 @@
 "use strict";
 import { Model, UUIDV4 } from "sequelize";
 
-interface ZakazivanjeAtributi {
+export interface ZakazivanjeAtributi {
   id: string;
-
   datum_zakazivanja: string;
 }
 

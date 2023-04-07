@@ -111,6 +111,28 @@ export const options: swaggerJsDoc.Options = {
             broj_telefona: "065/222/123",
           },
         },
+        Zakazivanje: {
+          type: Object,
+          properties: {
+            PacijentId: {
+              type: String,
+              description: "IdPacijenta za koji se zakacuje pregled",
+            },
+            SestraId: {
+              type: String,
+              description: "IdSestre koja zakacuje pregled za pacijenta",
+            },
+            datum_zakazivanja: {
+              type: String,
+              description: "Datum zakazanog pregleda",
+            },
+          },
+          example: {
+            PacijentId: "74466e80-2427-44e9-8f7c-c0ccbe713156",
+            SestraId: "cb8ff8d2-8d4b-40ea-bf57-954ab74551d9",
+            datum_zakazivanja: "21/12/2023",
+          },
+        },
       },
     },
   },

@@ -8,6 +8,7 @@ import db from "./src/models";
 import sestraRoutes from "./src/routes/sestra";
 import pacijentRoutes from "./src/routes/pacijent";
 import doktorRoutes from "./src/routes/doktor";
+import zakazivanjeRoutes from "./src/routes/zakazivanje";
 
 /* Swagger */
 import swaggerDocs from "./src/swagger/swagger";
@@ -20,6 +21,7 @@ app.use(urlencoded({ extended: true }));
 app.use("/sestra", sestraRoutes);
 app.use("/pacijent", pacijentRoutes);
 app.use("/doktor", doktorRoutes);
+app.use("/zakazivanje", zakazivanjeRoutes);
 
 app.use(
   (
