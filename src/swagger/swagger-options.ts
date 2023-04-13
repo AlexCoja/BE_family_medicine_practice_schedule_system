@@ -153,7 +153,6 @@ export const options: swaggerJsDoc.Options = {
             PacijentId: "74466e80-2427-44e9-8f7c-c0ccbe713156",
             DoktorId: "cb8ff8d2-8d4b-40ea-bf57-954ab74551d9",
             DijagnozaId: "dd8ff8d2-8d4b-40ea-bf57-954ab74551d9",
-            datum_zakazivanja: "21/12/2023",
           },
         },
         Dijagnoza: {
@@ -165,7 +164,8 @@ export const options: swaggerJsDoc.Options = {
             },
           },
           example: {
-            naziv_dijagnoze: "Hronicni gastritis. Koristiti prije svakog obroka pantoprazol ili po potrebi!",
+            naziv_dijagnoze:
+              "Hronicni gastritis. Koristiti prije svakog obroka pantoprazol ili po potrebi!",
           },
         },
       },

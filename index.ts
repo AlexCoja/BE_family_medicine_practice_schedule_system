@@ -10,6 +10,7 @@ import pacijentRoutes from "./src/routes/pacijent";
 import doktorRoutes from "./src/routes/doktor";
 import zakazivanjeRoutes from "./src/routes/zakazivanje";
 import dijagnozaRoutes from "./src/routes/dijagnoza";
+import pregledRoutes from "./src/routes/pregled";
 
 /* Swagger */
 import swaggerDocs from "./src/swagger/swagger";
@@ -24,6 +25,7 @@ app.use("/pacijent", pacijentRoutes);
 app.use("/doktor", doktorRoutes);
 app.use("/zakazivanje", zakazivanjeRoutes);
 app.use("/dijagnoza", dijagnozaRoutes);
+app.use("/pregled", pregledRoutes);
 
 app.use(
   (

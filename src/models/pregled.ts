@@ -1,7 +1,7 @@
 "use strict";
 import { Model, UUIDV4 } from "sequelize";
 
-interface PregledAtributi {
+export interface PregledAtributi {
   id: string;
 }
 
@@ -10,6 +10,10 @@ module.exports = (sequelize: any, DataTypes: any) => {
     id!: string;
 
     static associate(models: any) {
+      models.Pacijent.hasOne(Pregled);
+      models.Doktor.hasOne(Pregled);
+      models.Dijagnoza.hasOne(Pregled);
+
       Pregled.belongsTo(models.Pacijent);
       Pregled.belongsTo(models.Doktor);
       Pregled.belongsTo(models.Dijagnoza);
