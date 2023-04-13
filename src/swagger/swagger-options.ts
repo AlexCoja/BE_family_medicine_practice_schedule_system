@@ -133,6 +133,41 @@ export const options: swaggerJsDoc.Options = {
             datum_zakazivanja: "21/12/2023",
           },
         },
+        Pregled: {
+          type: Object,
+          properties: {
+            PacijentId: {
+              type: String,
+              description: "IdPacijenta za koji dolazi na pregled",
+            },
+            DoktorId: {
+              type: String,
+              description: "idDoktora koja vrsi pregled",
+            },
+            DijagnozaId: {
+              type: String,
+              description: "idDijagnoze koju doktor propisuje na pregledu",
+            },
+          },
+          example: {
+            PacijentId: "74466e80-2427-44e9-8f7c-c0ccbe713156",
+            DoktorId: "cb8ff8d2-8d4b-40ea-bf57-954ab74551d9",
+            DijagnozaId: "dd8ff8d2-8d4b-40ea-bf57-954ab74551d9",
+            datum_zakazivanja: "21/12/2023",
+          },
+        },
+        Dijagnoza: {
+          type: Object,
+          properties: {
+            naziv_dijagnoze: {
+              type: String,
+              description: "Naziv dijagnoze",
+            },
+          },
+          example: {
+            naziv_dijagnoze: "Hronicni gastritis. Koristiti prije svakog obroka pantoprazol ili po potrebi!",
+          },
+        },
       },
     },
   },
