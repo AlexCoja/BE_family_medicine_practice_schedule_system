@@ -34,7 +34,7 @@ export const azurirajIzabraniTermin: RequestHandler = async (
   await db.Zakazivanje.update({ ...req.body }, { where: { id } });
 
   const azuriraniEntitet: ZakazivanjeAtributi | null =
-    await db.Zakazivanje.findByPk(id);
+  await db.Zakazivanje.findByPk(id);
   return res.status(200).json({
     message: "Trenutno azuriran red termina: ",
     data: azuriraniEntitet,

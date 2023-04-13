@@ -15,6 +15,9 @@ module.exports = (sequelize: any, DataTypes: any) => {
     datum_zakazivanja!: string;
 
     static associate(models: any) {
+      models.Pacijent.hasOne(Zakazivanje);
+      models.Sestra.hasOne(Zakazivanje);
+
       Zakazivanje.belongsTo(models.Pacijent);
       Zakazivanje.belongsTo(models.Sestra);
     }
