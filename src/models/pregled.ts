@@ -10,8 +10,8 @@ module.exports = (sequelize: any, DataTypes: any) => {
     id!: string;
 
     static associate(models: any) {
-      models.Pacijent.hasOne(Pregled);
-      models.Doktor.hasOne(Pregled);
+      models.Pacijent.hasMany(Pregled);
+      models.Doktor.hasMany(Pregled);
       models.Dijagnoza.hasOne(Pregled);
 
       Pregled.belongsTo(models.Pacijent);

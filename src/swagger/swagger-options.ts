@@ -6,7 +6,7 @@ export const options: swaggerJsDoc.Options = {
   definition: {
     openapi: "3.0.0",
     info: {
-      title: "Ordinacija porodicne medicine dokumentacija API poziva",
+      title: "Ordinacija porodicne medicine dokumentacija REST API poziva",
       description:
         "Jednostavni sistem rezervacije termina za pregled kod doktora u ordinaciji porodicne medicine.",
       version,
