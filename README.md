@@ -1,3 +1,7 @@
+# NOTE:
+
+Before executing any of commands please review are all project requirements regarding versioning on the place. Make sure you already installed and created a database connection called ordinacija_porodicne_medicine. 
+
 # Available Scripts:
 
 In the project directory, you can run:
@@ -6,7 +10,8 @@ In the project directory, you can run:
 yarn dev
 ```
 
-Runs the migration to DB for all models from models folder
+Runs the migration to DB for all models from models folder.
+Please note that swagger documentation i available at: http://localhost:3000/docs/
 
 ```
 npx sequelize-cli db:migrate
