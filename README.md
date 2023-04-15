@@ -11,7 +11,7 @@ yarn dev
 ```
 
 Runs the migration to DB for all models from models folder.
-Please note that swagger documentation i available at: http://localhost:3000/docs/
+Please note that swagger documentation is available at: http://localhost:3000/docs/
 
 ```
 npx sequelize-cli db:migrate
