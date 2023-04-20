@@ -41,7 +41,8 @@ app.use(
 // Helper to reconize is db connected properly //
 db.sequelize.sync().then(() => {
   app.listen(port, () => {
-    console.log("🚀 ~ file: index.ts:10 ~ app.listen ~ port", port);
     swaggerDocs(app, port);
+    console.log("🚀 ~ app is runing at the port:", port);
+    console.log("🚀 ~ swagger is running on:", `http://localhost:${port}/docs`);
   });
 });
