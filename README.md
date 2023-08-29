@@ -1,6 +1,6 @@
 # NOTE:
 
-Before executing any of commands please review are all project requirements regarding versioning on the place. Make sure you already installed and created a database connection called ordinacija_porodicne_medicine. 
+Before executing any of commands please review are all project requirements regarding versioning on the place. Make sure you already installed and created a database connection called ordinacija_porodicne_medicine. Also create a new schema in mysql with same name as connection.
 
 # Available Scripts:
 
