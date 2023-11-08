@@ -1,8 +1,11 @@
+import { ApolloServer } from "@apollo/server";
 import express from "express";
 import { json, urlencoded } from "body-parser";
 import cors from "cors";
+import { readFile } from "node:fs/promises";
+import { resolvers } from "./src/graphql/resolvers";
 
-/* Modles */
+/* Models */
 import db from "./src/models";
 
 /* Routes */
@@ -18,6 +21,10 @@ import swaggerDocs from "./src/swagger/swagger";
 
 const app = express();
 const port = process.env.PORT || 3000;
+
+const typeDefs = await readFile("./src/graphql/schema.graphql", "utf8");
+const apolloServer = new ApolloServer({ typeDefs, resolvers });
+await apolloServer.start();
 
 app.use(json());
 app.use(cors());
@@ -46,5 +53,6 @@ db.sequelize.sync().then(() => {
     swaggerDocs(app, port);
     console.log("🚀 ~ app is runing at the port:", port);
     console.log("🚀 ~ swagger is running on:", `http://localhost:${port}/docs`);
+    console.log(`GraphQL endpoint: http://localhost:${port}/graphql`);
   });
 });
