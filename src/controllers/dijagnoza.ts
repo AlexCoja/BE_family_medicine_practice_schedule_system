@@ -1,54 +1,29 @@
-import { RequestHandler } from "express";
-
 /* Modeli */
 import db from "../models";
 import { DijagnozaAtributi } from "../models/dijagnoza";
 
-export const dohvatiListuDijagnoza: RequestHandler = async (
-  req,
-  res,
-  next
-) => {
+export const dohvatiListuDijagnoza = async () => {
   const lista: DijagnozaAtributi[] = await db.Dijagnoza.findAll();
-
-  return res.status(200).json({
-    message: "Lista dijagnoza iz baze:",
-    data: lista,
-  });
+  return lista;
 };
 
-export const kreirajNovuDijagnozu: RequestHandler = async (req, res, next) => {
-  const dijagnoza = await db.Dijagnoza.create({ ...req.body });
-  return res.status(200).json({
-    message: "Uspijesno kreiran unos nove dijagnoze!",
-    data: dijagnoza,
-  });
+export const kreirajNovuDijagnozu = async (naziv_dijagnoze: string) => {
+  const dijagnoza = await db.Dijagnoza.create({ naziv_dijagnoze });
+  return dijagnoza;
 };
 
-export const azurirajIzabranuDijagnozu: RequestHandler = async (
-  req,
-  res,
-  next
-) => {
-  const { id } = req.params;
-  await db.Dijagnoza.update({ ...req.body }, { where: { id } });
+export const azurirajIzabranuDijagnozu = async (id: any) => {
+  await db.Dijagnoza.update({ where: { id } });
 
   const azuriraniEntitet: DijagnozaAtributi | null =
     await db.Dijagnoza.findByPk(id);
-  return res.status(200).json({
-    message: "Trenutno azuriran red dijagnoze: ",
-    data: azuriraniEntitet,
-  });
+  return azuriraniEntitet;
 };
 
-export const izbrisiDijagnozu: RequestHandler = async (req, res, next) => {
-  const { id } = req.params;
+export const izbrisiDijagnozu = async (id: any) => {
   const izbrisaniEntitet: DijagnozaAtributi | null =
     await db.Dijagnoza.findByPk(id);
 
   await db.Dijagnoza.destroy({ where: { id } });
-  return res.status(200).json({
-    message: "Uspijesno izbrisan trazeni red: ",
-    data: izbrisaniEntitet,
-  });
+  return izbrisaniEntitet;
 };

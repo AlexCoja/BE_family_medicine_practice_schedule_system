@@ -1,0 +1,9 @@
+type Query {
+  listaSvihDijagnoza: [Dijagnoza!]!
+}
+
+type Mutation {
+  kreirajDijagnozu: (naziv_dijagnoze: String!): Dijagnoza!
+  azurirajDijagnozu: (id: ID!): Dijagnoza!
+  izbrisiDijagnozu: (id: ID!): Dijagnoza!
+}

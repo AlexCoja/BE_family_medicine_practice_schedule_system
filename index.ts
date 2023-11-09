@@ -3,7 +3,7 @@ import express from "express";
 import { json, urlencoded } from "body-parser";
 import cors from "cors";
 import { readFile } from "node:fs/promises";
-import { resolvers } from "./src/graphql/resolvers";
+import resolvers from "./src/graphql/resolvers";
 
 /* Models */
 import db from "./src/models";
@@ -22,7 +22,10 @@ import swaggerDocs from "./src/swagger/swagger";
 const app = express();
 const port = process.env.PORT || 3000;
 
-const typeDefs = await readFile("./src/graphql/schema.graphql", "utf8");
+const typeDefs = await readFile(
+  "./src/graphql/typeDefs/schema.graphql",
+  "utf8"
+);
 const apolloServer = new ApolloServer({ typeDefs, resolvers });
 await apolloServer.start();
 
