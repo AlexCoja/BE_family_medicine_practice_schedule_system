@@ -4,47 +4,49 @@ import { RequestHandler } from "express";
 import db from "../models";
 import { DoktorAtributi } from "../models/doktor";
 
-export const dohvatiListuDoktora: RequestHandler = async (req, res, next) => {
+export const dohvatiListuDoktora = async () => {
   const listaDoktora: DoktorAtributi[] = await db.Doktor.findAll();
 
-  return res.status(200).json({
-    message: "Lista trenutnih doktora iz baze:",
-    data: listaDoktora,
-  });
+  return listaDoktora;
 };
 
-export const kreirajNovogDoktora: RequestHandler = async (req, res, next) => {
-  const doktor = await db.Doktor.create({ ...req.body });
-  return res.status(200).json({
-    message: "Uspijesno kreiran unos novog doktora!",
-    data: doktor,
+export const kreirajNovogDoktora = async ({
+  ime,
+  prezime,
+  jmbg,
+  datum_rodjenja,
+  broj_telefona,
+}: DoktorAtributi) => {
+  const doktor = await db.Doktor.create({
+    ime,
+    prezime,
+    jmbg,
+    datum_rodjenja,
+    broj_telefona,
   });
+  return doktor;
 };
 
-export const azurirajIzabranogDoktora: RequestHandler = async (
-  req,
-  res,
-  next
-) => {
-  const { id } = req.params;
-  await db.Doktor.update({ ...req.body }, { where: { id } });
-
-  const azuriraniDoktor: DoktorAtributi | null = await db.Doktor.findByPk(id);
-  return res.status(200).json({
-    message: "Trenutno azuriran red doktora: ",
-    data: azuriraniDoktor,
-  });
-};
-
-export const izbrisiDoktora: RequestHandler = async (req, res, next) => {
-  const { id } = req.params;
-  const izbrisaniEntitet: DoktorAtributi | null = await db.Doktor.findByPk(
-    id
+export const azurirajIzabranogDoktora = async ({
+  id,
+  ime,
+  prezime,
+  jmbg,
+  datum_rodjenja,
+  broj_telefona,
+}: DoktorAtributi) => {
+  await db.Doktor.update(
+    { ime, prezime, jmbg, datum_rodjenja, broj_telefona },
+    { where: { id } }
   );
 
+  const azuriraniDoktor: DoktorAtributi | null = await db.Doktor.findByPk(id);
+  return azuriraniDoktor;
+};
+
+export const izbrisiDoktora = async (id: DoktorAtributi["id"]) => {
+  const izbrisaniEntitet: DoktorAtributi | null = await db.Doktor.findByPk(id);
+
   await db.Doktor.destroy({ where: { id } });
-  return res.status(200).json({
-    message: "Uspijesno izbrisan trazeni red: ",
-    data: izbrisaniEntitet,
-  });
+  return izbrisaniEntitet;
 };

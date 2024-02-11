@@ -4,49 +4,32 @@ import { RequestHandler } from "express";
 import db from "../models";
 import { PregledAtributi } from "../models/pregled";
 
-export const dohvatiListuPregleda: RequestHandler = async (req, res, next) => {
+export const dohvatiListuPregleda = async () => {
   const lista: PregledAtributi[] = await db.Pregled.findAll();
 
-  return res.status(200).json({
-    message: "Lista pregleda iz baze:",
-    data: lista,
-  });
+  return lista;
 };
 
-export const kreirajNoviPregled: RequestHandler = async (req, res, next) => {
-  const termin = await db.Pregled.create({ ...req.body });
-  return res.status(200).json({
-    message: "Uspijesno kreiran unos novog pregleda!",
-    data: termin,
-  });
+export const kreirajNoviPregled = async () => {
+  const termin = await db.Pregled.create();
+  return termin;
 };
 
-export const azurirajIzabraniPregled: RequestHandler = async (
-  req,
-  res,
-  next
-) => {
-  const { id } = req.params;
-  await db.Pregled.update({ ...req.body }, { where: { id } });
+export const azurirajIzabraniPregled = async (id: PregledAtributi) => {
+  await db.Pregled.update({ where: { id } });
 
   const azuriraniEntitet: PregledAtributi | null = await db.Pregled.findByPk(
     id
   );
-  return res.status(200).json({
-    message: "Trenutno azuriran red termina: ",
-    data: azuriraniEntitet,
-  });
+
+  return azuriraniEntitet;
 };
 
-export const izbrisiPregled: RequestHandler = async (req, res, next) => {
-  const { id } = req.params;
+export const izbrisiPregled = async (id: PregledAtributi) => {
   const izbrisaniEntitet: PregledAtributi | null = await db.Pregled.findByPk(
     id
   );
 
   await db.Pregled.destroy({ where: { id } });
-  return res.status(200).json({
-    message: "Uspijesno izbrisan trazeni red: ",
-    data: izbrisaniEntitet,
-  });
+  return izbrisaniEntitet;
 };

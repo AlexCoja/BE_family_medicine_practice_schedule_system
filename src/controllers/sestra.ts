@@ -4,42 +4,50 @@ import { RequestHandler } from "express";
 import db from "../models";
 import { SestraAtributi } from "../models/sestra";
 
-export const dohvatiListuSestara: RequestHandler = async (req, res, next) => {
+export const dohvatiListuSestara = async () => {
   const listaSestara: SestraAtributi[] = await db.Sestra.findAll();
 
-  return res
-    .status(200)
-    .json({ message: "Lista trenutnih sestara iz baze:", data: listaSestara });
+  return listaSestara;
 };
 
-export const kreirajNovuSestru: RequestHandler = async (req, res, next) => {
-  const sestra = await db.Sestra.create({ ...req.body });
-  return res
-    .status(200)
-    .json({ message: "Uspijesno kreiran unos nove sestre!", data: sestra });
+export const kreirajNovuSestru = async ({
+  ime,
+  prezime,
+  jmbg,
+  datum_rodjenja,
+  broj_telefona,
+}: SestraAtributi) => {
+  const sestra = await db.Sestra.create({
+    ime,
+    prezime,
+    jmbg,
+    datum_rodjenja,
+    broj_telefona,
+  });
+
+  return sestra;
 };
 
-export const azurirajIzabranuSestru: RequestHandler = async (
-  req,
-  res,
-  next
-) => {
-  const { id } = req.params;
-  await db.Sestra.update({ ...req.body }, { where: { id } });
+export const azurirajIzabranuSestru = async ({
+  id,
+  ime,
+  prezime,
+  jmbg,
+  datum_rodjenja,
+  broj_telefona,
+}: SestraAtributi) => {
+  await db.Sestra.update(
+    { ime, prezime, jmbg, datum_rodjenja, broj_telefona },
+    { where: { id } }
+  );
 
   const azuriranaSestra: SestraAtributi | null = await db.Sestra.findByPk(id);
-  return res
-    .status(200)
-    .json({ message: "Trenutno azuriran red sestre: ", data: azuriranaSestra });
+  return azuriranaSestra;
 };
 
-export const izbrisiSestru: RequestHandler = async (req, res, next) => {
-  const { id } = req.params;
+export const izbrisiSestru = async (id: SestraAtributi["id"]) => {
   const deletedSestra: SestraAtributi | null = await db.Sestra.findByPk(id);
 
   await db.Sestra.destroy({ where: { id } });
-  return res.status(200).json({
-    message: "Uspijesno izbrisan trazeni red: ",
-    data: deletedSestra,
-  });
+  return deletedSestra;
 };

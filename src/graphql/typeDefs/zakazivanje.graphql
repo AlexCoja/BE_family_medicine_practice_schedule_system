@@ -1,0 +1,4 @@
+type Zakazivanje {
+  id: String!
+  datum_zakazivanja: String!
+}

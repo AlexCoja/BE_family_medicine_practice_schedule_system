@@ -16,9 +16,6 @@ import zakazivanjeRoutes from "./src/routes/zakazivanje";
 import dijagnozaRoutes from "./src/routes/dijagnoza";
 import pregledRoutes from "./src/routes/pregled";
 
-/* Swagger */
-import swaggerDocs from "./src/swagger/swagger";
-
 const app = express();
 const port = process.env.PORT || 3000;
 
@@ -53,9 +50,7 @@ app.use(
 // Helper to reconize is db connected properly //
 db.sequelize.sync().then(() => {
   app.listen(port, () => {
-    swaggerDocs(app, port);
     console.log("🚀 ~ app is runing at the port:", port);
-    console.log("🚀 ~ swagger is running on:", `http://localhost:${port}/docs`);
     console.log(`GraphQL endpoint: http://localhost:${port}/graphql`);
   });
 });

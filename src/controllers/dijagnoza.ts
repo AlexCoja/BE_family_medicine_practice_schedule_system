@@ -7,20 +7,26 @@ export const dohvatiListuDijagnoza = async () => {
   return lista;
 };
 
-export const kreirajNovuDijagnozu = async (naziv_dijagnoze: string) => {
+export const kreirajNovuDijagnozu = async (
+  naziv_dijagnoze: DijagnozaAtributi["naziv_dijagnoze"]
+) => {
   const dijagnoza = await db.Dijagnoza.create({ naziv_dijagnoze });
   return dijagnoza;
 };
 
-export const azurirajIzabranuDijagnozu = async (id: any) => {
-  await db.Dijagnoza.update({ where: { id } });
+export const azurirajIzabranuDijagnozu = async ({
+  id,
+  naziv_dijagnoze,
+}: DijagnozaAtributi) => {
+  await db.Dijagnoza.update({ naziv_dijagnoze }, { where: { id } });
 
   const azuriraniEntitet: DijagnozaAtributi | null =
     await db.Dijagnoza.findByPk(id);
+
   return azuriraniEntitet;
 };
 
-export const izbrisiDijagnozu = async (id: any) => {
+export const izbrisiDijagnozu = async (id: string) => {
   const izbrisaniEntitet: DijagnozaAtributi | null =
     await db.Dijagnoza.findByPk(id);
 

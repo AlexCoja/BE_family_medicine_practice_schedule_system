@@ -2,7 +2,7 @@
 import { Model, UUIDV4 } from "sequelize";
 
 export interface DoktorAtributi {
-  id: string;
+  id?: string;
   ime: string;
   prezime: string;
   jmbg: number;

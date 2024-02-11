@@ -1,0 +1,8 @@
+type Doktor {
+  id: String!
+  ime: String!
+  prezime: String!
+  jmbg: Int!
+  datum_rodjenja: String!
+  broj_telefona: Int!
+}
