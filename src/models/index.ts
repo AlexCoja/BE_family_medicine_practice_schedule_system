@@ -1,47 +1,60 @@
-"use strict";
+import fs from "fs/promises";
+import path from "path";
+import { Sequelize } from "sequelize";
+import { config as rawConfig } from "../config/config";
+import { fileURLToPath } from "url";
 
-const fs = require("fs");
-const path = require("path");
-const Sequelize = require("sequelize");
+const __dirname = path.dirname(new URL(import.meta.url).pathname);
+
+const __filename = fileURLToPath(import.meta.url);
 const basename = path.basename(__filename);
 const env = process.env.NODE_ENV || "development";
-const config = require(__dirname + "/../config/config.js")[env];
+const configObject = rawConfig[env];
 const db: any = {};
 
 let sequelize: any;
-if (config.use_env_variable) {
-  sequelize = new Sequelize(process.env[config.use_env_variable], config);
+if (configObject.use_env_variable) {
+  sequelize = new Sequelize(
+    process.env[configObject.use_env_variable]!,
+    //@ts-ignore
+    configObject
+  );
 } else {
   sequelize = new Sequelize(
-    config.database,
-    config.username,
-    config.password,
-    config
+    configObject.database!,
+    configObject.username!,
+    configObject.password!,
+    //@ts-ignore
+    configObject
   );
 }
 
-fs.readdirSync(__dirname)
-  .filter((file: string) => {
-    return (
-      file.indexOf(".") !== 0 &&
-      file !== basename &&
-      file.slice(-3) === ".ts" &&
-      file.indexOf(".test.js") === -1
-    );
-  })
-  .forEach((file: any) => {
-    const model = require(path.join(__dirname, file))(
-      sequelize,
-      Sequelize.DataTypes
-    );
-    db[model.name] = model;
-  });
-
-Object.keys(db).forEach((modelName) => {
-  if (db[modelName].associate) {
-    db[modelName].associate(db);
+(async () => {
+  try {
+    const files = await fs.readdir(__dirname);
+    for (const file of files) {
+      if (
+        file.indexOf(".") !== 0 &&
+        file !== basename &&
+        file.slice(-3) === ".ts" &&
+        file.indexOf(".test.ts") === -1
+      ) {
+        const filePath = path.join(__dirname, file);
+        const { default: model } = await import(filePath);
+        //@ts-ignore
+        db[model.name] = model(sequelize, Sequelize.DataTypes);
+      }
+    }
+  } catch (error) {
+    console.error("Error reading directory:", error);
   }
-});
+
+  Object.keys(db).forEach((modelName: string) => {
+    if (db[modelName].associate) {
+      db[modelName].associate(db);
+    }
+  });
+})();
 
 db.sequelize = sequelize;
 db.Sequelize = Sequelize;

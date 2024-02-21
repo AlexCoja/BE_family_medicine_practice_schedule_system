@@ -1,4 +1,4 @@
 type Dijagnoza {
-  id: ID
+  id: String!
   naziv_dijagnoze: String!
 }

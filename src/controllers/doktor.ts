@@ -1,5 +1,3 @@
-import { RequestHandler } from "express";
-
 /* Modeli */
 import db from "../models";
 import { DoktorAtributi } from "../models/doktor";

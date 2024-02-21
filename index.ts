@@ -1,8 +1,10 @@
-import { ApolloServer } from "@apollo/server";
+import { ApolloServer } from "apollo-server-express";
 import express from "express";
-import { json, urlencoded } from "body-parser";
+import { express as middleware } from "graphql-voyager/middleware";
+import { ApolloServerPluginDrainHttpServer } from "apollo-server-core";
+import http from "http";
 import cors from "cors";
-import { readFile } from "node:fs/promises";
+import { readFileSync } from "fs";
 import resolvers from "./src/graphql/resolvers";
 
 /* Models */
@@ -19,38 +21,53 @@ import pregledRoutes from "./src/routes/pregled";
 const app = express();
 const port = process.env.PORT || 3000;
 
-const typeDefs = await readFile(
-  "./src/graphql/typeDefs/schema.graphql",
-  "utf8"
-);
-const apolloServer = new ApolloServer({ typeDefs, resolvers });
-await apolloServer.start();
+const httpServer = http.createServer(app);
 
-app.use(json());
-app.use(cors());
-app.use(urlencoded({ extended: true }));
-app.use("/sestra", sestraRoutes);
-app.use("/pacijent", pacijentRoutes);
-app.use("/doktor", doktorRoutes);
-app.use("/zakazivanje", zakazivanjeRoutes);
-app.use("/dijagnoza", dijagnozaRoutes);
-app.use("/pregled", pregledRoutes);
+async function startApolloServer() {
+  const typeDefs = readFileSync(
+    "./src/graphql/typeDefs/schema.graphql",
+    "utf8"
+  );
 
-app.use(
-  (
-    err: Error,
-    req: express.Request,
-    res: express.Response,
-    next: express.NextFunction
-  ) => {
-    res.status(500).json({ message: err.message });
-  }
-);
-
-// Helper to reconize is db connected properly //
-db.sequelize.sync().then(() => {
-  app.listen(port, () => {
-    console.log("🚀 ~ app is runing at the port:", port);
-    console.log(`GraphQL endpoint: http://localhost:${port}/graphql`);
+  const apolloServer = new ApolloServer({
+    typeDefs,
+    resolvers,
+    plugins: [ApolloServerPluginDrainHttpServer({ httpServer })],
+    context: ({ req }) => ({ token: req.headers.token }),
   });
+
+  await apolloServer.start();
+
+  app.use(
+    "/",
+    cors(),
+    express.json(),
+    express.urlencoded({ extended: true }),
+    sestraRoutes,
+    pacijentRoutes,
+    doktorRoutes,
+    zakazivanjeRoutes,
+    dijagnozaRoutes,
+    pregledRoutes,
+    //@ts-ignore
+    middleware(apolloServer)
+  );
+  //@ts-ignore
+  xapolloServer.applyMiddleware({ app });
+
+  return apolloServer;
+}
+
+// Helper to recognize if the database is connected properly //
+db.sequelize.sync().then(async () => {
+  try {
+    await new Promise<void>((resolve) => httpServer.listen({ port }, resolve));
+    console.log("🚀 ~ app is running at the port:", port);
+    console.log(`GraphQL endpoint: http://localhost:${port}/graphql`);
+  } catch (error) {
+    console.error("Error starting server:", error);
+    process.exit(1);
+  }
 });
+
+startApolloServer();
