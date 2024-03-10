@@ -1,4 +1,0 @@
-type Dijagnoza {
-  id: String!
-  naziv_dijagnoze: String!
-}

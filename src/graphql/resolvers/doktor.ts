@@ -1,40 +1,36 @@
 import { notFoundError, unauthorizedError } from ".";
-import {
-  dohvatiListuDoktora,
-  kreirajNovogDoktora,
-  azurirajIzabranogDoktora,
-  izbrisiDoktora,
-} from "../../controllers/doktor";
+
+import db from "../../models";
 import { DoktorAtributi } from "../../models/doktor";
 
 export const doktorResolvers = {
   Query: {
-    listaSvihDoktora: async () => {
-      const dohvatiSveDoktore = dohvatiListuDoktora;
-      if (!dohvatiSveDoktore) {
+    listaSvihDoktora: async (): Promise<DoktorAtributi[]> => {
+      const listaDoktora = await db.Doktor.findAll();
+
+      if (!listaDoktora) {
         throw notFoundError("Nije moguce dohvatiti listu doktora!");
       }
-      return dohvatiSveDoktore;
+      return listaDoktora;
     },
   },
 
   Mutation: {
-    kreirajNoviUnosDoktora: (
+    kreirajNoviUnosDoktora: async (
       _root: any,
       { ime, prezime, jmbg, datum_rodjenja, broj_telefona }: DoktorAtributi
     ) => {
       if (!ime || !prezime || !jmbg || !datum_rodjenja || !broj_telefona) {
         throw unauthorizedError("Missing authentication");
       }
-      const spremiPodatkeZaUnos: DoktorAtributi = {
-        ime: ime,
-        prezime: prezime,
-        jmbg: jmbg,
-        datum_rodjenja: datum_rodjenja,
-        broj_telefona: broj_telefona,
-      };
 
-      const kreirajNoviDoktorUnos = kreirajNovogDoktora(spremiPodatkeZaUnos);
+      const kreirajNoviDoktorUnos = await db.Doktor.create({
+        ime,
+        prezime,
+        jmbg,
+        datum_rodjenja,
+        broj_telefona,
+      });
 
       if (!kreirajNoviDoktorUnos) {
         throw notFoundError("Nije moguće kreirati novi unos doktora");
@@ -51,29 +47,31 @@ export const doktorResolvers = {
         throw unauthorizedError("Missing authentication");
       }
 
-      const spremiPodatkeZaUnos: DoktorAtributi = {
-        id: id,
-        ime: ime,
-        prezime: prezime,
-        jmbg: jmbg,
-        datum_rodjenja: datum_rodjenja,
-        broj_telefona: broj_telefona,
-      };
-
-      const azurirajDoktora = await azurirajIzabranogDoktora(
-        spremiPodatkeZaUnos
+      await db.Doktor.update(
+        { ime, prezime, jmbg, datum_rodjenja, broj_telefona },
+        { where: { id } }
       );
-      if (!azurirajDoktora) {
+
+      const azuriraniDoktor: DoktorAtributi | null = await db.Doktor.findByPk(
+        id
+      );
+
+      if (!azuriraniDoktor) {
         throw notFoundError("Nije pronadjen doktor po id: " + id);
       }
-      return azurirajDoktora;
+      return azuriraniDoktor;
     },
 
-    izbrisiDoktora: async (_root: any, id: DoktorAtributi["id"]) => {
+    izbrisiDoktora: async (_root: any, { id }: DoktorAtributi) => {
       if (!id) {
         throw unauthorizedError("Missing authentication");
       }
-      const izbrisanIzabraniDoktor = await izbrisiDoktora(id);
+
+      const izbrisanIzabraniDoktor: DoktorAtributi | null =
+        await db.Doktor.findByPk(id);
+
+      await db.Doktor.destroy({ where: { id } });
+
       if (!izbrisanIzabraniDoktor) {
         throw notFoundError("Nije pronadjen doktor po id: " + id);
       }

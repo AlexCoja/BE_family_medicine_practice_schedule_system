@@ -1,31 +1,31 @@
 import { notFoundError, unauthorizedError } from ".";
-import {
-  dohvatiListuDijagnoza,
-  kreirajNovuDijagnozu,
-  azurirajIzabranuDijagnozu,
-  izbrisiDijagnozu,
-} from "../../controllers/dijagnoza";
+
+import db from "../../models";
 import { DijagnozaAtributi } from "../../models/dijagnoza";
 
 export const dijagnozaResolvers = {
   Query: {
-    listaSvihDijagnoza: async () => {
-      const dohvatiDijagnoze = dohvatiListuDijagnoza;
+    listaSvihDijagnoza: async (): Promise<DijagnozaAtributi[]> => {
+      const dohvatiDijagnoze = await db.Dijagnoza.findAll();
+
       if (!dohvatiDijagnoze) {
         throw notFoundError("Nije moguce dohvatiti listu dijagnoza!");
       }
       return dohvatiDijagnoze;
     },
   },
+
   Mutation: {
-    kreirajDijagnozu: (
+    kreirajDijagnozu: async (
       _root: any,
-      naziv_dijagnoze: DijagnozaAtributi["naziv_dijagnoze"]
+      { naziv_dijagnoze }: DijagnozaAtributi
     ) => {
       if (!naziv_dijagnoze) {
         throw unauthorizedError("Missing authentication");
       }
-      return kreirajNovuDijagnozu(naziv_dijagnoze);
+
+      const dijagnoza = await db.Dijagnoza.create({ naziv_dijagnoze });
+      return dijagnoza;
     },
 
     azurirajDijagnozu: async (
@@ -35,30 +35,31 @@ export const dijagnozaResolvers = {
       if (!id) {
         throw unauthorizedError("Missing authentication");
       }
-      const spremiPodatkeZaUnos: DijagnozaAtributi = {
-        id: id,
-        naziv_dijagnoze: naziv_dijagnoze,
-      };
+      await db.Dijagnoza.update({ naziv_dijagnoze }, { where: { id } });
 
-      const azurirajDijagnozu = await azurirajIzabranuDijagnozu(
-        spremiPodatkeZaUnos
-      );
+      const azuriraniEntitet: DijagnozaAtributi | null =
+        await db.Dijagnoza.findByPk(id);
 
-      if (!azurirajDijagnozu) {
+      if (!azuriraniEntitet) {
         throw notFoundError("Nije pronadjena dijagnoza po id: " + id);
       }
 
-      return azurirajDijagnozu;
+      return azuriraniEntitet;
     },
 
-    izbrisiDijagnozu: async (_root: any, id: DijagnozaAtributi["id"]) => {
+    izbrisiDijagnozu: async (_root: any, { id }: DijagnozaAtributi) => {
       if (!id) {
         throw unauthorizedError("Missing authentication");
       }
-      const izbrisanaDijagnoza = await izbrisiDijagnozu(id);
+      const izbrisanaDijagnoza: DijagnozaAtributi | null =
+        await db.Dijagnoza.findByPk(id);
+
       if (!izbrisanaDijagnoza) {
         throw notFoundError("Nije pronadjena dijagnoza po id: " + id);
       }
+
+      await db.Dijagnoza.destroy({ where: { id } });
+
       return izbrisanaDijagnoza;
     },
   },

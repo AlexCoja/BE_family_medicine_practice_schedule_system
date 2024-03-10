@@ -1,10 +1,43 @@
-# schema.graphql
-#import "./dijagnoza.graphql"
-#import "./doktor.graphql"
-#import "./pacijent.graphql"
-#import "./pregled.graphql"
-#import "./sestra.graphql"
-#import "./zakazivanje.graphql"
+type Pregled {
+  id: String!
+}
+
+type Sestra {
+  id: String
+  ime: String!
+  prezime: String!
+  jmbg: String!
+  datum_rodjenja: String!
+  broj_telefona: String!
+}
+
+type Zakazivanje {
+  id: String
+  datum_zakazivanja: String!
+}
+
+type Pacijent {
+  id: String
+  ime: String!
+  prezime: String!
+  jmbg: String!
+  datum_rodjenja: String!
+  broj_telefona: String!
+}
+
+type Doktor {
+  id: String
+  ime: String!
+  prezime: String!
+  jmbg: String!
+  datum_rodjenja: String!
+  broj_telefona: String!
+}
+
+type Dijagnoza {
+  id: String
+  naziv_dijagnoze: String!
+}
 
 type Query {
   listaSvihDijagnoza: [Dijagnoza!]!
@@ -16,60 +49,57 @@ type Query {
 }
 
 type Mutation {
-  kreirajDijagnozu(id: String!, naziv_dijagnoze: String!): Dijagnoza!
+  kreirajDijagnozu(naziv_dijagnoze: String!): Dijagnoza!
   kreirajNoviUnosDoktora(
-    id: String!
     ime: String!
     prezime: String!
-    jmbg: Int!
+    jmbg: String!
     datum_rodjenja: String!
-    broj_telefona: Int!
+    broj_telefona: String!
   ): Doktor!
   kreirajNoviUnosPacijenta(
-    id: String!
     ime: String!
     prezime: String!
-    jmbg: Int!
+    jmbg: String!
     datum_rodjenja: String!
-    broj_telefona: Int!
+    broj_telefona: String!
   ): Pacijent!
   kreirajNoviUnosSestra(
-    id: String!
     ime: String!
     prezime: String!
-    jmbg: Int!
+    jmbg: String!
     datum_rodjenja: String!
-    broj_telefona: Int!
+    broj_telefona: String!
   ): Sestra!
-  kreirajNoviTermin(id: String!, datum_zakazivanja: String!): Zakazivanje!
+  kreirajNoviTermin(datum_zakazivanja: String!): Zakazivanje!
   kreirajNoviPregledEntitet: Pregled!
 
-  azurirajDijagnozu(id: String!): Dijagnoza!
+  azurirajDijagnozu(id: String!, naziv_dijagnoze: String!): Dijagnoza!
   azurirajDoktora(
     id: String!
-    ime: String!
-    prezime: String!
-    jmbg: Int!
-    datum_rodjenja: String!
-    broj_telefona: Int!
+    ime: String
+    prezime: String
+    jmbg: String
+    datum_rodjenja: String
+    broj_telefona: String
   ): Doktor!
   azurirajPacijenta(
     id: String!
-    ime: String!
-    prezime: String!
-    jmbg: Int!
-    datum_rodjenja: String!
-    broj_telefona: Int!
+    ime: String
+    prezime: String
+    jmbg: String
+    datum_rodjenja: String
+    broj_telefona: String
   ): Pacijent!
   azurirajSestraEntitet(
     id: String!
-    ime: String!
-    prezime: String!
-    jmbg: Int!
-    datum_rodjenja: String!
-    broj_telefona: Int!
+    ime: String
+    prezime: String
+    jmbg: String
+    datum_rodjenja: String
+    broj_telefona: String
   ): Sestra!
-  azurirajTermin(id: String!): Zakazivanje!
+  azurirajTermin(id: String!, datum_zakazivanja: String!): Zakazivanje!
   azurirajPregledEntitet(id: String!): Pregled!
 
   izbrisiDijagnozu(id: String!): Dijagnoza!

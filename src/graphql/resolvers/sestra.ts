@@ -1,40 +1,37 @@
 import { notFoundError, unauthorizedError } from ".";
-import {
-  dohvatiListuSestara,
-  kreirajNovuSestru,
-  azurirajIzabranuSestru,
-  izbrisiSestru,
-} from "../../controllers/sestra";
+
+import db from "../../models";
+
 import { SestraAtributi } from "../../models/sestra";
 
 export const sestraResolvers = {
   Query: {
-    listaSvihSestara: async () => {
-      const dohvatiSveSestre = dohvatiListuSestara;
-      if (!dohvatiSveSestre) {
+    listaSvihSestara: async (): Promise<SestraAtributi[]> => {
+      const listaSestara = await db.Sestra.findAll();
+
+      if (!listaSestara) {
         throw notFoundError("Nije moguce dohvatiti listu sestara!");
       }
-      return dohvatiSveSestre;
+      return listaSestara;
     },
   },
 
   Mutation: {
-    kreirajNoviUnosSestra: (
+    kreirajNoviUnosSestra: async (
       _root: any,
       { ime, prezime, jmbg, datum_rodjenja, broj_telefona }: SestraAtributi
     ) => {
       if (!ime || !prezime || !jmbg || !datum_rodjenja || !broj_telefona) {
         throw unauthorizedError("Missing authentication");
       }
-      const spremiPodatkeZaUnos: SestraAtributi = {
-        ime: ime,
-        prezime: prezime,
-        jmbg: jmbg,
-        datum_rodjenja: datum_rodjenja,
-        broj_telefona: broj_telefona,
-      };
 
-      const kreirajNoviSestraUnos = kreirajNovuSestru(spremiPodatkeZaUnos);
+      const kreirajNoviSestraUnos = await db.Sestra.create({
+        ime,
+        prezime,
+        jmbg,
+        datum_rodjenja,
+        broj_telefona,
+      });
 
       if (!kreirajNoviSestraUnos) {
         throw notFoundError("Nije moguće kreirati novi unos sestra");
@@ -51,34 +48,34 @@ export const sestraResolvers = {
         throw unauthorizedError("Missing authentication");
       }
 
-      const spremiPodatkeZaUnos: SestraAtributi = {
-        id: id,
-        ime: ime,
-        prezime: prezime,
-        jmbg: jmbg,
-        datum_rodjenja: datum_rodjenja,
-        broj_telefona: broj_telefona,
-      };
-
-      const azurirajSestraEntitet = await azurirajIzabranuSestru(
-        spremiPodatkeZaUnos
+      await db.Sestra.update(
+        { ime, prezime, jmbg, datum_rodjenja, broj_telefona },
+        { where: { id } }
       );
+
+      const azurirajSestraEntitet: SestraAtributi | null =
+        await db.Sestra.findByPk(id);
+
       if (!azurirajSestraEntitet) {
         throw notFoundError("Nije pronadjena sestra po id: " + id);
       }
       return azurirajSestraEntitet;
     },
 
-    izbrisiSestraEntitet: async (_root: any, id: SestraAtributi["id"]) => {
+    izbrisiSestraEntitet: async (_root: any, { id }: SestraAtributi) => {
       if (!id) {
         throw unauthorizedError("Missing authentication");
       }
-      const izbrisanIzabranaSestra = await izbrisiSestru(id);
 
-      if (!izbrisanIzabranaSestra) {
+      const deletedSestra: SestraAtributi | null = await db.Sestra.findByPk(id);
+
+      if (!deletedSestra) {
         throw notFoundError("Nije pronadjena sestra po id: " + id);
       }
-      return izbrisanIzabranaSestra;
+
+      await db.Sestra.destroy({ where: { id } });
+
+      return deletedSestra;
     },
   },
 };

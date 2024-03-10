@@ -5,9 +5,9 @@ export interface PacijentAtributi {
   id?: string;
   ime: string;
   prezime: string;
-  jmbg: number;
+  jmbg: string;
   datum_rodjenja: string;
-  broj_telefona: number;
+  broj_telefona: string;
 }
 
 module.exports = (sequelize: any, DataTypes: any) => {
@@ -15,9 +15,9 @@ module.exports = (sequelize: any, DataTypes: any) => {
     id!: string;
     ime!: string;
     prezime!: string;
-    jmbg!: number;
+    jmbg!: string;
     datum_rodjenja!: string;
-    broj_telefona!: number;
+    broj_telefona!: string;
   }
 
   Pacijent.init(

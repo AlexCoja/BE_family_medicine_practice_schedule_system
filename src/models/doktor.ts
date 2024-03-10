@@ -5,7 +5,7 @@ export interface DoktorAtributi {
   id?: string;
   ime: string;
   prezime: string;
-  jmbg: number;
+  jmbg: string;
   datum_rodjenja: string;
   broj_telefona: number;
 }
@@ -15,7 +15,7 @@ module.exports = (sequelize: any, DataTypes: any) => {
     id!: string;
     ime!: string;
     prezime!: string;
-    jmbg!: number;
+    jmbg!: string;
     datum_rodjenja!: string;
     broj_telefona!: number;
   }

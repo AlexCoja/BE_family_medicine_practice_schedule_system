@@ -1,19 +1,6 @@
-import { config as dotenvConfig } from "dotenv";
+require("dotenv").config();
 
-dotenvConfig();
-
-interface Config {
-  [key: string]: {
-    username: string | undefined;
-    password: string | null | undefined;
-    database: string | undefined;
-    host: string;
-    dialect: string;
-    use_env_variable?: string;
-  };
-}
-
-export const config: Config = {
+module.exports = {
   development: {
     username: process.env.DB_USER,
     password: process.env.DB_PASS,
