@@ -11,7 +11,7 @@ yarn dev
 ```
 
 Runs the migration to DB for all models from models folder.
-Please note that swagger documentation is available at: http://localhost:3000/docs/
+Please note that Apollo playground is available at: http://localhost:4000
 
 ```
 npx sequelize-cli db:migrate
@@ -25,10 +25,8 @@ npx sequelize-cli db:migrate:undo
 
 Undo latest migration
 
-
 ```
 npx sequelize-cli model:generate --name ModelName --attributes atributeName: atributeType
 ```
 
 Creates new model from terminal
-
