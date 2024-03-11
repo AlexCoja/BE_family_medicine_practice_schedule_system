@@ -1,41 +1,37 @@
 import { notFoundError, unauthorizedError } from ".";
-import {
-  dohvatiListuPacijenata,
-  kreirajNovogPacijenta,
-  azurirajIzabranogPacijenta,
-  izbrisiPacijenta,
-} from "../../controllers/pacijent";
+
+import db from "../../models";
 import { PacijentAtributi } from "../../models/pacijent";
 
 export const pacijentResolvers = {
   Query: {
-    listaSvihPacijenata: async () => {
-      const dohvatiSvePacijente = dohvatiListuPacijenata;
+    listaSvihPacijenata: async (): Promise<PacijentAtributi[]> => {
+      const dohvatiSvePacijente = await db.Pacijent.findAll();
+
       if (!dohvatiSvePacijente) {
         throw notFoundError("Nije moguce dohvatiti listu pacijenata!");
       }
+
       return dohvatiSvePacijente;
     },
   },
 
   Mutation: {
-    kreirajNoviUnosPacijenta: (
+    kreirajNoviUnosPacijenta: async (
       _root: any,
       { ime, prezime, jmbg, datum_rodjenja, broj_telefona }: PacijentAtributi
     ) => {
       if (!ime || !prezime || !jmbg || !datum_rodjenja || !broj_telefona) {
         throw unauthorizedError("Missing authentication");
       }
-      const spremiPodatkeZaUnos: PacijentAtributi = {
-        ime: ime,
-        prezime: prezime,
-        jmbg: jmbg,
-        datum_rodjenja: datum_rodjenja,
-        broj_telefona: broj_telefona,
-      };
 
-      const kreirajNoviPacijentUnos =
-        kreirajNovogPacijenta(spremiPodatkeZaUnos);
+      const kreirajNoviPacijentUnos = await db.Pacijent.create({
+        ime,
+        prezime,
+        jmbg,
+        datum_rodjenja,
+        broj_telefona,
+      });
 
       if (!kreirajNoviPacijentUnos) {
         throw notFoundError("Nije moguće kreirati novi unos pacijenta");
@@ -59,33 +55,35 @@ export const pacijentResolvers = {
         throw unauthorizedError("Missing authentication");
       }
 
-      const spremiPodatkeZaUnos: PacijentAtributi = {
-        id: id,
-        ime: ime,
-        prezime: prezime,
-        jmbg: jmbg,
-        datum_rodjenja: datum_rodjenja,
-        broj_telefona: broj_telefona,
-      };
-
-      const azurirajPacijenta = await azurirajIzabranogPacijenta(
-        spremiPodatkeZaUnos
+      await db.Pacijent.update(
+        { ime, prezime, jmbg, datum_rodjenja, broj_telefona },
+        { where: { id } }
       );
-      if (!azurirajPacijenta) {
+
+      const azuriraniPacijent: PacijentAtributi | null =
+        await db.Pacijent.findByPk(id);
+
+      if (!azuriraniPacijent) {
         throw notFoundError("Nije pronadjen pacijent po id: " + id);
       }
-      return azurirajPacijenta;
+
+      return azuriraniPacijent;
     },
 
-    izbrisiPacijenta: async (_root: any, id: PacijentAtributi["id"]) => {
+    izbrisiPacijenta: async (_root: any, { id }: PacijentAtributi) => {
       if (!id) {
         throw unauthorizedError("Missing authentication");
       }
-      const izbrisanIzabraniPacijent = await izbrisiPacijenta(id);
+
+      const izbrisanIzabraniPacijent: PacijentAtributi | null =
+        await db.Pacijent.findByPk(id);
+
+      await db.Pacijent.destroy({ where: { id } });
 
       if (!izbrisanIzabraniPacijent) {
         throw notFoundError("Nije pronadjen pacijent po id: " + id);
       }
+
       return izbrisanIzabraniPacijent;
     },
   },

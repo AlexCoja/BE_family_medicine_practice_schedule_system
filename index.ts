@@ -18,7 +18,7 @@ async function startApolloServer() {
 
   db.sequelize.sync().then(() => {
     apolloServer.listen().then(({ url }: { url: string }) => {
-      console.log(`Server listening at ${url}`);
+      console.log("🚀 ~ Server listening at:", url);
     });
   });
 }

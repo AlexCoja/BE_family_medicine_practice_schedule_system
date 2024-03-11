@@ -1,16 +1,13 @@
 import { notFoundError, unauthorizedError } from ".";
-import {
-  dohvatiListuPregleda,
-  kreirajNoviPregled,
-  azurirajIzabraniPregled,
-  izbrisiPregled,
-} from "../../controllers/pregled";
-import { PregledAtributi } from "../../models/pregled";
+
+import db from "../../models";
+import { PregledTipovi } from "../../models/pregled";
 
 export const pregledResolvers = {
   Query: {
-    listaSvihPregleda: async () => {
-      const dohvatiSvePreglede = dohvatiListuPregleda;
+    listaSvihPregleda: async (): Promise<PregledTipovi[]> => {
+      const dohvatiSvePreglede = await db.Pregled.findAll();
+
       if (!dohvatiSvePreglede) {
         throw notFoundError("Nije moguce dohvatiti listu pregleda!");
       }
@@ -18,34 +15,64 @@ export const pregledResolvers = {
       return dohvatiSvePreglede;
     },
   },
+
   Mutation: {
-    kreirajNoviPregledEntitet: (_root: any) => {
-      return kreirajNoviPregled();
+    kreirajNoviPregledEntitet: async (
+      _root: any,
+      { PacijentId, DoktorId, DijagnozaId }: PregledTipovi
+    ) => {
+      if (!PacijentId || !DoktorId || !DijagnozaId) {
+        throw unauthorizedError("Missing authentication");
+      }
+
+      const termin = await db.Pregled.create({
+        PacijentId,
+        DoktorId,
+        DijagnozaId,
+      });
+
+      return termin;
     },
 
-    azurirajPregledEntitet: async (_root: any, id: PregledAtributi) => {
+    azurirajPregledEntitet: async (
+      _root: any,
+      { id, PacijentId, DoktorId, DijagnozaId }: PregledTipovi
+    ) => {
       if (!id) {
         throw unauthorizedError("Missing authentication");
       }
 
-      const azurirajPregled = await azurirajIzabraniPregled(id);
-      if (!azurirajPregled) {
+      await db.Pregled.update(
+        { PacijentId, DoktorId, DijagnozaId },
+        { where: { id } }
+      );
+
+      const azuriraniEntitet: PregledTipovi | null = await db.Pregled.findByPk(
+        id
+      );
+
+      if (!azuriraniEntitet) {
         throw notFoundError("Nije pronadjen pregled po id: " + id);
       }
-      return azurirajPregled;
+      return azuriraniEntitet;
     },
 
-    izbrisiPregled: async (_root: any, id: PregledAtributi) => {
+    izbrisiPregled: async (_root: any, { id }: PregledTipovi) => {
       if (!id) {
         throw unauthorizedError("Missing authentication");
       }
 
-      const izbrisanPregled = await izbrisiPregled(id);
-      if (!izbrisanPregled) {
+      const izbrisaniEntitet: PregledTipovi | null = await db.Pregled.findByPk(
+        id
+      );
+
+      await db.Pregled.destroy({ where: { id } });
+
+      if (!izbrisaniEntitet) {
         throw notFoundError("Nije pronadjen pregled po id: " + id);
       }
 
-      return izbrisanPregled;
+      return izbrisaniEntitet;
     },
   },
 };

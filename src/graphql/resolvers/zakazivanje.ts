@@ -1,16 +1,13 @@
 import { notFoundError, unauthorizedError } from ".";
-import {
-  dohvatiListuZakazanihTermina,
-  kreirajNoviTermin,
-  azurirajIzabraniTermin,
-  izbrisiTermin,
-} from "../../controllers/zakazivanje";
-import { ZakazivanjeAtributi } from "../../models/zakazivanje";
+
+import db from "../../models";
+import { ZakazivanjeTipovi } from "../../models/zakazivanje";
 
 export const zakazivanjeResolvers = {
   Query: {
-    listaSvihZakazanihPregleda: async () => {
-      const dohvatiTermine = dohvatiListuZakazanihTermina;
+    listaSvihZakazanihPregleda: async (): Promise<ZakazivanjeTipovi[]> => {
+      const dohvatiTermine = await db.Zakazivanje.findAll();
+
       if (!dohvatiTermine) {
         throw notFoundError("Nije moguce dohvatiti listu zakazanih termina!");
       }
@@ -19,48 +16,62 @@ export const zakazivanjeResolvers = {
   },
 
   Mutation: {
-    kreirajNoviTermin: (
+    kreirajNoviTermin: async (
       _root: any,
-      datum_zakazivanja: ZakazivanjeAtributi["datum_zakazivanja"]
+      { datum_zakazivanja, PacijentId, SestraId }: ZakazivanjeTipovi
     ) => {
-      if (!datum_zakazivanja) {
+      if (!datum_zakazivanja || !PacijentId || !SestraId) {
         throw unauthorizedError("Missing authentication");
       }
-      return kreirajNoviTermin(datum_zakazivanja);
+
+      const kreirajNoviTermin = await db.Zakazivanje.create({
+        datum_zakazivanja,
+        PacijentId,
+        SestraId,
+      });
+
+      if (!kreirajNoviTermin) {
+        throw notFoundError("Nije moguće zakazati novi termin!");
+      }
+
+      return kreirajNoviTermin;
     },
 
     azurirajTermin: async (
       _root: any,
-      { id, datum_zakazivanja }: ZakazivanjeAtributi
+      { id, datum_zakazivanja, PacijentId, SestraId }: ZakazivanjeTipovi
     ) => {
       if (!id) {
         throw unauthorizedError("Missing authentication");
       }
 
-      const spremiPodatkeZaUnos: ZakazivanjeAtributi = {
-        id: id,
-        datum_zakazivanja: datum_zakazivanja,
-      };
+      await db.Zakazivanje.update(
+        { datum_zakazivanja, PacijentId, SestraId },
+        { where: { id } }
+      );
 
-      const azurirajTermin = await azurirajIzabraniTermin(spremiPodatkeZaUnos);
-      if (!azurirajTermin) {
+      const azuriraniEntitet: ZakazivanjeTipovi | null =
+        await db.Zakazivanje.findByPk(id);
+
+      if (!azuriraniEntitet) {
         throw notFoundError("Nije pronadjen zakazani termin po id: " + id);
       }
-      return azurirajTermin;
+      return azuriraniEntitet;
     },
 
-    izbrisiZakazaniTermin: async (
-      _root: any,
-      id: ZakazivanjeAtributi["id"]
-    ) => {
+    izbrisiZakazaniTermin: async (_root: any, { id }: ZakazivanjeTipovi) => {
       if (!id) {
         throw unauthorizedError("Missing authentication");
       }
-      const izbrisanZakazaniTermin = await izbrisiTermin(id);
-      if (!izbrisanZakazaniTermin) {
+      const izbrisaniEntitet: ZakazivanjeTipovi | null =
+        await db.Zakazivanje.findByPk(id);
+
+      await db.Zakazivanje.destroy({ where: { id } });
+
+      if (!izbrisaniEntitet) {
         throw notFoundError("Nije pronadjen zakazani termin po id: " + id);
       }
-      return izbrisanZakazaniTermin;
+      return izbrisaniEntitet;
     },
   },
 };

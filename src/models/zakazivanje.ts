@@ -6,6 +6,13 @@ export interface ZakazivanjeAtributi {
   datum_zakazivanja: string;
 }
 
+export type ZakazivanjeTipovi = {
+  id?: string;
+  datum_zakazivanja?: string;
+  PacijentId?: string;
+  SestraId?: string;
+};
+
 module.exports = (sequelize: any, DataTypes: any) => {
   class Zakazivanje
     extends Model<ZakazivanjeAtributi>

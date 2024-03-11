@@ -5,6 +5,13 @@ export interface PregledAtributi {
   id: string;
 }
 
+export type PregledTipovi = {
+  id?: string;
+  PacijentId?: string;
+  DoktorId?: string;
+  DijagnozaId?: string;
+};
+
 module.exports = (sequelize: any, DataTypes: any) => {
   class Pregled extends Model<PregledAtributi> implements PregledAtributi {
     id!: string;
