@@ -11,7 +11,44 @@ export const zakazivanjeResolvers = {
       if (!dohvatiTermine) {
         throw notFoundError("Nije moguce dohvatiti listu zakazanih termina!");
       }
-      return dohvatiTermine;
+
+      const listaZakazanihTermina = dohvatiTermine.map(
+        async (termin: {
+          Pacijent: string;
+          PacijentId: number;
+          Sestra: string;
+          SestraId: number;
+          datum_zakazivanja: string;
+          id: number;
+        }) => {
+          const pronadjiNazivPacijenta = async (id: number) => {
+            const pacijent = await db.Pacijent.findByPk(id);
+            if (pacijent === null || pacijent === undefined) {
+              return null;
+            }
+
+            return pacijent?.ime + " " + pacijent?.prezime;
+          };
+
+          const pronadjiNazivSestre = async (id: number) => {
+            const sestra = await db.Sestra.findByPk(id);
+            if (sestra === null || sestra === undefined) {
+              return null;
+            }
+
+            return sestra?.ime + " " + sestra?.prezime;
+          };
+
+          return {
+            id: termin.id,
+            datum_zakazivanja: termin.datum_zakazivanja,
+            Pacijent: await pronadjiNazivPacijenta(termin.PacijentId),
+            Sestra: await pronadjiNazivSestre(termin.SestraId),
+          };
+        }
+      );
+
+      return listaZakazanihTermina;
     },
   },
 

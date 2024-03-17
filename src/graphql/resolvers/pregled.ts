@@ -12,7 +12,52 @@ export const pregledResolvers = {
         throw notFoundError("Nije moguce dohvatiti listu pregleda!");
       }
 
-      return dohvatiSvePreglede;
+      const listaSvihPregleda = dohvatiSvePreglede.map(
+        async (pregled: {
+          PacijentId: number;
+          DoktorId: number;
+          DijagnozaId: number;
+          id: number;
+          createdAt: string;
+        }) => {
+          const pronadjiNazivPacijenta = async (id: number) => {
+            const pacijent = await db.Pacijent.findByPk(id);
+            if (pacijent === null || pacijent === undefined) {
+              return null;
+            }
+
+            return pacijent?.ime + " " + pacijent?.prezime;
+          };
+
+          const pronadjiNazivDoktora = async (id: number) => {
+            const doktor = await db.Doktor.findByPk(id);
+            if (doktor === null || doktor === undefined) {
+              return null;
+            }
+
+            return doktor?.ime + " " + doktor?.prezime;
+          };
+
+          const pronadjiNazivDijagnoze = async (id: number) => {
+            const dijagnoza = await db.Dijagnoza.findByPk(id);
+            if (dijagnoza === null || dijagnoza === undefined) {
+              return null;
+            }
+
+            return dijagnoza?.naziv_dijagnoze;
+          };
+
+          return {
+            id: pregled.id,
+            Pacijent: await pronadjiNazivPacijenta(pregled.PacijentId),
+            Doktor: await pronadjiNazivDoktora(pregled.DoktorId),
+            Dijagnoza: await pronadjiNazivDijagnoze(pregled.DijagnozaId),
+            createdAt: pregled.createdAt,
+          };
+        }
+      );
+
+      return listaSvihPregleda;
     },
   },
 

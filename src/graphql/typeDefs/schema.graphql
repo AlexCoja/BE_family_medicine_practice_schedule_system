@@ -1,8 +1,9 @@
 type Pregled {
   id: String!
-  PacijentId: String
-  DoktorId: String
-  DijagnozaId: String
+  Pacijent: String
+  Doktor: String
+  Dijagnoza: String
+  createdAt: String
 }
 
 type Sestra {
@@ -15,10 +16,10 @@ type Sestra {
 }
 
 type Zakazivanje {
-  id: String
+  id: String!
   datum_zakazivanja: String!
-  PacijentId: String
-  SestraId: String
+  Pacijent: String
+  Sestra: String
 }
 
 type Pacijent {
@@ -42,6 +43,7 @@ type Doktor {
 type Dijagnoza {
   id: String
   naziv_dijagnoze: String!
+  createdAt: String
 }
 
 type Query {
@@ -78,8 +80,8 @@ type Mutation {
   ): Sestra!
   kreirajNoviTermin(
     datum_zakazivanja: String!
-    PacijentId: String
-    SestraId: String
+    PacijentId: String!
+    SestraId: String!
   ): Zakazivanje!
   kreirajNoviPregledEntitet(
     PacijentId: String!
