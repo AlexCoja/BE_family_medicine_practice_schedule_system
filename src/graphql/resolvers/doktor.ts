@@ -18,7 +18,14 @@ export const doktorResolvers = {
   Mutation: {
     kreirajNoviUnosDoktora: async (
       _root: any,
-      { ime, prezime, jmbg, datum_rodjenja, broj_telefona }: DoktorAtributi
+      {
+        ime,
+        prezime,
+        jmbg,
+        datum_rodjenja,
+        broj_telefona,
+        aktivan,
+      }: DoktorAtributi
     ) => {
       if (!ime || !prezime || !jmbg || !datum_rodjenja || !broj_telefona) {
         throw unauthorizedError("Missing authentication");
@@ -30,6 +37,7 @@ export const doktorResolvers = {
         jmbg,
         datum_rodjenja,
         broj_telefona,
+        aktivan,
       });
 
       if (!kreirajNoviDoktorUnos) {

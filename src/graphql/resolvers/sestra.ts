@@ -19,7 +19,14 @@ export const sestraResolvers = {
   Mutation: {
     kreirajNoviUnosSestra: async (
       _root: any,
-      { ime, prezime, jmbg, datum_rodjenja, broj_telefona }: SestraAtributi
+      {
+        ime,
+        prezime,
+        jmbg,
+        datum_rodjenja,
+        broj_telefona,
+        aktivan,
+      }: SestraAtributi
     ) => {
       if (!ime || !prezime || !jmbg || !datum_rodjenja || !broj_telefona) {
         throw unauthorizedError("Missing authentication");
@@ -31,6 +38,7 @@ export const sestraResolvers = {
         jmbg,
         datum_rodjenja,
         broj_telefona,
+        aktivan,
       });
 
       if (!kreirajNoviSestraUnos) {

@@ -19,7 +19,14 @@ export const pacijentResolvers = {
   Mutation: {
     kreirajNoviUnosPacijenta: async (
       _root: any,
-      { ime, prezime, jmbg, datum_rodjenja, broj_telefona }: PacijentAtributi
+      {
+        ime,
+        prezime,
+        jmbg,
+        datum_rodjenja,
+        broj_telefona,
+        aktivan,
+      }: PacijentAtributi
     ) => {
       if (!ime || !prezime || !jmbg || !datum_rodjenja || !broj_telefona) {
         throw unauthorizedError("Missing authentication");
@@ -31,6 +38,7 @@ export const pacijentResolvers = {
         jmbg,
         datum_rodjenja,
         broj_telefona,
+        aktivan,
       });
 
       if (!kreirajNoviPacijentUnos) {

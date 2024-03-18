@@ -8,6 +8,7 @@ export interface SestraAtributi {
   jmbg: string;
   datum_rodjenja: string;
   broj_telefona: string;
+  aktivan: boolean;
 }
 
 module.exports = (sequelize: any, DataTypes: any) => {
@@ -18,6 +19,7 @@ module.exports = (sequelize: any, DataTypes: any) => {
     jmbg!: string;
     datum_rodjenja!: string;
     broj_telefona!: string;
+    aktivan!: boolean;
   }
 
   Sestra.init(
@@ -46,6 +48,10 @@ module.exports = (sequelize: any, DataTypes: any) => {
       },
       broj_telefona: {
         type: DataTypes.STRING,
+        allowNull: false,
+      },
+      aktivan: {
+        type: DataTypes.BOOLEAN,
         allowNull: false,
       },
     },

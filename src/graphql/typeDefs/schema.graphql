@@ -13,6 +13,8 @@ type Sestra {
   jmbg: String!
   datum_rodjenja: String!
   broj_telefona: String!
+  createdAt: String
+  aktivan: Boolean
 }
 
 type Zakazivanje {
@@ -29,6 +31,8 @@ type Pacijent {
   jmbg: String!
   datum_rodjenja: String!
   broj_telefona: String!
+  createdAt: String
+  aktivan: Boolean
 }
 
 type Doktor {
@@ -38,12 +42,24 @@ type Doktor {
   jmbg: String!
   datum_rodjenja: String!
   broj_telefona: String!
+  createdAt: String
+  aktivan: Boolean
 }
 
 type Dijagnoza {
   id: String
   naziv_dijagnoze: String!
   createdAt: String
+}
+
+type Korisnik {
+  id: String
+  ime: String!
+  prezime: String!
+  email: String!
+  lozinka: String!
+  ulogaID: String
+  aktivan: Boolean!
 }
 
 type Query {
@@ -53,6 +69,7 @@ type Query {
   listaSvihSestara: [Sestra!]!
   listaSvihZakazanihPregleda: [Zakazivanje!]!
   listaSvihPregleda: [Pregled!]!
+  listaSvihKorisnika: [Korisnik!]!
 }
 
 type Mutation {
@@ -63,6 +80,7 @@ type Mutation {
     jmbg: String!
     datum_rodjenja: String!
     broj_telefona: String!
+    akitvan: Boolean!
   ): Doktor!
   kreirajNoviUnosPacijenta(
     ime: String!
@@ -70,6 +88,7 @@ type Mutation {
     jmbg: String!
     datum_rodjenja: String!
     broj_telefona: String!
+    akitvan: Boolean!
   ): Pacijent!
   kreirajNoviUnosSestra(
     ime: String!
@@ -77,6 +96,7 @@ type Mutation {
     jmbg: String!
     datum_rodjenja: String!
     broj_telefona: String!
+    akitvan: Boolean!
   ): Sestra!
   kreirajNoviTermin(
     datum_zakazivanja: String!
@@ -88,6 +108,14 @@ type Mutation {
     DoktorId: String!
     DijagnozaId: String!
   ): Pregled!
+  kreirajNoviUnosKorisnika(
+    ime: String!
+    prezime: String!
+    email: String!
+    lozinka: String!
+    UlogeId: String!
+    akitvan: Boolean!
+  ): Korisnik!
 
   azurirajDijagnozu(id: String!, naziv_dijagnoze: String!): Dijagnoza!
   azurirajDoktora(
@@ -133,4 +161,5 @@ type Mutation {
   izbrisiSestraEntitet(id: String!): Sestra!
   izbrisiZakazaniTermin(id: String!): Zakazivanje!
   izbrisiPregled(id: String!): Pregled!
+  izbrisiKorisnika(id: String!): Korisnik!
 }
