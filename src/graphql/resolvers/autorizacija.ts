@@ -30,5 +30,40 @@ export const autorizacijaResolvers = {
       }
       return kreirajUnosNovogKorisnika;
     },
+
+    prijavaKorisnika: async (
+      _root: any,
+      { email, lozinka }: KorisniciAtributi
+    ) => {
+      if (!email || !lozinka) {
+        throw unauthorizedError("Missing authentication");
+      }
+
+      const listaKorisnika = await db.Korisnici.findAll();
+
+      const pronadjiKorisnika = listaKorisnika.find(
+        (korisnik: KorisniciAtributi) =>
+          korisnik.email === email && korisnik.lozinka === sha256(lozinka)
+      );
+
+      const pronadjiUloguKorisnika = await db.Uloge.findByPk(
+        pronadjiKorisnika?.UlogeId
+      );
+
+      if (!pronadjiKorisnika) {
+        throw notFoundError("Email ili lozinka nisu ispravni.");
+      }
+
+      const spremiPodatkeKorisnika = {
+        id: pronadjiKorisnika?.id,
+        ime: pronadjiKorisnika?.ime,
+        prezime: pronadjiKorisnika?.prezime,
+        email: pronadjiKorisnika?.email,
+        aktivan: pronadjiKorisnika?.aktivan,
+        ulogaKorisnika: pronadjiUloguKorisnika?.naziv,
+      };
+
+      return spremiPodatkeKorisnika;
+    },
   },
 };

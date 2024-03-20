@@ -53,12 +53,13 @@ type Dijagnoza {
 }
 
 type Korisnik {
-  id: String!
+  id: String
   ime: String!
   prezime: String!
   email: String!
   lozinka: String!
   UlogeId: String!
+  ulogaKorisnika: String!
   aktivan: Boolean!
 }
 
@@ -116,6 +117,7 @@ type Mutation {
     UlogeId: String!
     akitvan: Boolean!
   ): Korisnik!
+  prijavaKorisnika(email: String!, lozinka: String!): Korisnik!
 
   azurirajDijagnozu(id: String!, naziv_dijagnoze: String!): Dijagnoza!
   azurirajDoktora(
