@@ -4,25 +4,24 @@ import { notFoundError, unauthorizedError } from ".";
 import db from "../../models";
 import { KorisniciAtributi } from "../../models/korisnici";
 
-export const korisniciResolver = {
+export const autorizacijaResolvers = {
   Mutation: {
     kreirajNovogKorisnika: async (
       _root: any,
-      { ime, prezime, email, lozinka, aktivan, ulogaID }: KorisniciAtributi
+      { ime, prezime, email, lozinka, aktivan, UlogeId }: KorisniciAtributi
     ) => {
-      if (!ime || !prezime || !email || !lozinka || !ulogaID) {
+      if (!ime || !prezime || !email || !lozinka || !UlogeId) {
         throw unauthorizedError("Missing authentication");
       }
 
-      const hashPassword = sha256.update(lozinka).hex();
-      console.log("🚀 ~ hashPassword:", hashPassword);
+      const hashPassword = sha256(lozinka);
 
       const kreirajUnosNovogKorisnika = await db.Korisnici.create({
         ime,
         prezime,
         email,
         lozinka: hashPassword,
-        UlogeId: ulogaID,
+        UlogeId,
         aktivan,
       });
 

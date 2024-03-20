@@ -3,7 +3,7 @@ import { notFoundError, unauthorizedError } from ".";
 import db from "../../models";
 import { KorisniciAtributi } from "../../models/korisnici";
 
-export const korisniciResolver = {
+export const korisniciResolvers = {
   Query: {
     listaSvihKorisnika: async (): Promise<KorisniciAtributi[]> => {
       const listaKorisnika = await db.Korisnici.findAll();

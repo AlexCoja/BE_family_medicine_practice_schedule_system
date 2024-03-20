@@ -53,12 +53,12 @@ type Dijagnoza {
 }
 
 type Korisnik {
-  id: String
+  id: String!
   ime: String!
   prezime: String!
   email: String!
   lozinka: String!
-  ulogaID: String
+  UlogeId: String!
   aktivan: Boolean!
 }
 
@@ -108,7 +108,7 @@ type Mutation {
     DoktorId: String!
     DijagnozaId: String!
   ): Pregled!
-  kreirajNoviUnosKorisnika(
+  kreirajNovogKorisnika(
     ime: String!
     prezime: String!
     email: String!

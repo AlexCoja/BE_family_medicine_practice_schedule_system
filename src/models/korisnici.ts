@@ -3,12 +3,12 @@ import { Model, UUIDV4 } from "sequelize";
 
 export interface KorisniciAtributi {
   id?: string;
-  ime: string;
-  prezime: string;
-  email: string;
-  lozinka: string;
-  ulogaID?: string;
-  aktivan: boolean;
+  ime?: string;
+  prezime?: string;
+  email?: string;
+  lozinka?: string;
+  UlogeId?: string;
+  aktivan?: boolean;
 }
 
 module.exports = (sequelize: any, DataTypes: any) => {
@@ -55,6 +55,7 @@ module.exports = (sequelize: any, DataTypes: any) => {
       },
       aktivan: {
         type: DataTypes.BOOLEAN,
+        defaultValue: true,
         allowNull: false,
       },
     },

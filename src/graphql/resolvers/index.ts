@@ -7,6 +7,8 @@ import { pacijentResolvers } from "./pacijent";
 import { pregledResolvers } from "./pregled";
 import { sestraResolvers } from "./sestra";
 import { zakazivanjeResolvers } from "./zakazivanje";
+import { korisniciResolvers } from "./korisnici";
+import { autorizacijaResolvers } from "./autorizacija";
 
 export default [
   dijagnozaResolvers,
@@ -15,6 +17,8 @@ export default [
   pregledResolvers,
   sestraResolvers,
   zakazivanjeResolvers,
+  korisniciResolvers,
+  autorizacijaResolvers,
 ];
 
 export function notFoundError(message: any) {
