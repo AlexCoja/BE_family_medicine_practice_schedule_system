@@ -7,6 +7,7 @@ export interface KorisniciAtributi {
   prezime?: string;
   email?: string;
   lozinka?: string;
+  novaLozinka?: string;
   UlogeId?: string;
   aktivan?: boolean;
 }

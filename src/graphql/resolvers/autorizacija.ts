@@ -65,5 +65,68 @@ export const autorizacijaResolvers = {
 
       return spremiPodatkeKorisnika;
     },
+
+    zahtijevZaPromjenuLozinke: async (
+      _root: any,
+      { email }: KorisniciAtributi
+    ) => {
+      if (!email) {
+        throw unauthorizedError("Missing authentication");
+      }
+
+      const korisnik = await db.Korisnici.findOne({
+        where: {
+          email: email,
+        },
+      });
+
+      if (!korisnik) {
+        throw notFoundError(
+          "Zahtijev nije uspiješan! Molimo da kontaktirate administratora za više informacija."
+        );
+      }
+
+      const pronadjiUloguKorisnika = await db.Uloge.findByPk(korisnik?.UlogeId);
+
+      const spremiPodatkeKorisnika = {
+        id: korisnik?.id,
+        ime: korisnik?.ime,
+        prezime: korisnik?.prezime,
+        lozinka: korisnik?.lozinka,
+        email: korisnik?.email,
+        aktivan: korisnik?.aktivan,
+        ulogaKorisnika: pronadjiUloguKorisnika?.naziv,
+      };
+
+      return spremiPodatkeKorisnika;
+    },
+
+    promjenaLozinke: async (
+      _root: any,
+      { lozinka, novaLozinka, id }: KorisniciAtributi
+    ) => {
+      if (!lozinka || !novaLozinka || !id) {
+        throw unauthorizedError("Missing authentication");
+      }
+
+      const korisnik = await db.Korisnici.findOne({
+        where: {
+          id: id,
+        },
+      });
+
+      if (!korisnik || korisnik.lozinka !== sha256(lozinka)) {
+        throw notFoundError(
+          "Promjena lozinke nije uspiješna! Provjerite unos stare lozinke."
+        );
+      } else {
+        const azurirajNovuLozinkuKorisnika = await db.Korisnici.update(
+          { lozinka: sha256(novaLozinka) },
+          { where: { id } }
+        );
+
+        return azurirajNovuLozinkuKorisnika;
+      }
+    },
   },
 };

@@ -58,6 +58,7 @@ type Korisnik {
   prezime: String!
   email: String!
   lozinka: String!
+  novaLozinka: String
   UlogeId: String!
   ulogaKorisnika: String!
   aktivan: Boolean!
@@ -156,6 +157,12 @@ type Mutation {
     DoktorId: String
     DijagnozaId: String
   ): Pregled!
+  zahtijevZaPromjenuLozinke(email: String!): Korisnik!
+  promjenaLozinke(
+    id: String!
+    lozinka: String!
+    novaLozinka: String!
+  ): Korisnik!
 
   izbrisiDijagnozu(id: String!): Dijagnoza!
   izbrisiDoktora(id: String!): Doktor!
