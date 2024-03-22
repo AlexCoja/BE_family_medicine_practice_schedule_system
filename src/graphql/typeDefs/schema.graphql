@@ -65,6 +65,11 @@ type Korisnik {
   aktivan: Boolean!
 }
 
+type Uloge {
+  id: String
+  naziv: String!
+}
+
 type Query {
   listaSvihDijagnoza: [Dijagnoza!]!
   listaSvihDoktora: [Doktor!]!
@@ -73,6 +78,7 @@ type Query {
   listaSvihZakazanihPregleda(Doktor: String): [Zakazivanje!]!
   listaSvihPregleda: [Pregled!]!
   listaSvihKorisnika: [Korisnik!]!
+  listaSvihUloga: [Uloge!]!
 }
 
 type Mutation {
