@@ -22,6 +22,7 @@ type Zakazivanje {
   datum_zakazivanja: String!
   Pacijent: String
   Sestra: String
+  Doktor: String
 }
 
 type Pacijent {
@@ -69,7 +70,7 @@ type Query {
   listaSvihDoktora: [Doktor!]!
   listaSvihPacijenata: [Pacijent!]!
   listaSvihSestara: [Sestra!]!
-  listaSvihZakazanihPregleda: [Zakazivanje!]!
+  listaSvihZakazanihPregleda(Doktor: String): [Zakazivanje!]!
   listaSvihPregleda: [Pregled!]!
   listaSvihKorisnika: [Korisnik!]!
 }
@@ -104,6 +105,7 @@ type Mutation {
     datum_zakazivanja: String!
     PacijentId: String!
     SestraId: String!
+    Doktor: String!
   ): Zakazivanje!
   kreirajNoviPregledEntitet(
     PacijentId: String!

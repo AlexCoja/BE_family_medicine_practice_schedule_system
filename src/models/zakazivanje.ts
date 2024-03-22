@@ -11,6 +11,7 @@ export type ZakazivanjeTipovi = {
   datum_zakazivanja?: string;
   PacijentId?: string;
   SestraId?: string;
+  Doktor?: string;
 };
 
 module.exports = (sequelize: any, DataTypes: any) => {
@@ -24,9 +25,11 @@ module.exports = (sequelize: any, DataTypes: any) => {
     static associate(models: any) {
       models.Pacijent.hasOne(Zakazivanje);
       models.Sestra.hasMany(Zakazivanje);
+      models.Doktor.hasMany(Zakazivanje);
 
       Zakazivanje.belongsTo(models.Pacijent);
       Zakazivanje.belongsTo(models.Sestra);
+      Zakazivanje.belongsTo(models.Doktor);
     }
   }
 

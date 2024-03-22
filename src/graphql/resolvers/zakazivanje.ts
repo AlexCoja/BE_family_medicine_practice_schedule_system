@@ -5,8 +5,14 @@ import { ZakazivanjeTipovi } from "../../models/zakazivanje";
 
 export const zakazivanjeResolvers = {
   Query: {
-    listaSvihZakazanihPregleda: async (): Promise<ZakazivanjeTipovi[]> => {
-      const dohvatiTermine = await db.Zakazivanje.findAll();
+    listaSvihZakazanihPregleda: async (
+      _root: any,
+      { Doktor }: ZakazivanjeTipovi
+    ): Promise<ZakazivanjeTipovi[]> => {
+      const dohvatiTermine =
+        Doktor === null || Doktor === undefined
+          ? await db.Zakazivanje.findAll()
+          : await db.Zakazivanje.findAll({ where: { DoktorId: Doktor } });
 
       if (!dohvatiTermine) {
         throw notFoundError("Nije moguce dohvatiti listu zakazanih termina!");
@@ -18,6 +24,8 @@ export const zakazivanjeResolvers = {
           PacijentId: number;
           Sestra: string;
           SestraId: number;
+          DoktorId: number;
+          Doktor: string;
           datum_zakazivanja: string;
           id: number;
         }) => {
@@ -39,11 +47,21 @@ export const zakazivanjeResolvers = {
             return sestra?.ime + " " + sestra?.prezime;
           };
 
+          const pronadjiNazivDoktora = async (id: number) => {
+            const doktor = await db.Doktor.findByPk(id);
+            if (doktor === null || doktor === undefined) {
+              return null;
+            }
+
+            return doktor?.ime + " " + doktor?.prezime;
+          };
+
           return {
             id: termin.id,
             datum_zakazivanja: termin.datum_zakazivanja,
             Pacijent: await pronadjiNazivPacijenta(termin.PacijentId),
             Sestra: await pronadjiNazivSestre(termin.SestraId),
+            Doktor: await pronadjiNazivDoktora(termin.DoktorId),
           };
         }
       );
@@ -55,9 +73,9 @@ export const zakazivanjeResolvers = {
   Mutation: {
     kreirajNoviTermin: async (
       _root: any,
-      { datum_zakazivanja, PacijentId, SestraId }: ZakazivanjeTipovi
+      { datum_zakazivanja, PacijentId, SestraId, Doktor }: ZakazivanjeTipovi
     ) => {
-      if (!datum_zakazivanja || !PacijentId || !SestraId) {
+      if (!datum_zakazivanja || !PacijentId || !SestraId || !Doktor) {
         throw unauthorizedError("Missing authentication");
       }
 
@@ -65,6 +83,7 @@ export const zakazivanjeResolvers = {
         datum_zakazivanja,
         PacijentId,
         SestraId,
+        DoktorId: Doktor,
       });
 
       if (!kreirajNoviTermin) {
