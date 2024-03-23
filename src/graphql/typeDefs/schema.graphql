@@ -89,7 +89,7 @@ type Mutation {
     jmbg: String!
     datum_rodjenja: String!
     broj_telefona: String!
-    akitvan: Boolean!
+    aktivan: Boolean!
   ): Doktor!
   kreirajNoviUnosPacijenta(
     ime: String!
@@ -97,7 +97,7 @@ type Mutation {
     jmbg: String!
     datum_rodjenja: String!
     broj_telefona: String!
-    akitvan: Boolean!
+    aktivan: Boolean!
   ): Pacijent!
   kreirajNoviUnosSestra(
     ime: String!
@@ -105,7 +105,7 @@ type Mutation {
     jmbg: String!
     datum_rodjenja: String!
     broj_telefona: String!
-    akitvan: Boolean!
+    aktivan: Boolean!
   ): Sestra!
   kreirajNoviTermin(
     datum_zakazivanja: String!
