@@ -12,7 +12,7 @@ export const zakazivanjeResolvers = {
       const dohvatiTermine =
         Doktor === null || Doktor === undefined
           ? await db.Zakazivanje.findAll()
-          : await db.Zakazivanje.findAll({ where: { DoktorId: Doktor } });
+          : await db.Zakazivanje.findAll({ where: { Doktor: Doktor } });
 
       if (!dohvatiTermine) {
         throw notFoundError("Nije moguce dohvatiti listu zakazanih termina!");
