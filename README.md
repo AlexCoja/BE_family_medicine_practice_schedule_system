@@ -16,7 +16,7 @@ The front end is in a separate repository: [FE_family_medicine_practice_schedule
 
 ## Built with
 
-- [Node.js](https://nodejs.org) and TypeScript, run with [tsx](https://tsx.is)
+- [Node.js](https://nodejs.org) and TypeScript, run with [tsx](https://github.com/privatenumber/tsx)
 - [Apollo Server](https://www.apollographql.com/docs/apollo-server) 3 and GraphQL
 - [Sequelize](https://sequelize.org) 6 with MySQL
 
